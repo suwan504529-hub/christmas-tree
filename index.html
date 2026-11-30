@@ -1,265 +1,229 @@
-<html><body><meta charset="utf-8"><p></p><div align="left">
- <span style="font-size:16">🎄&nbsp;祝你圣诞快乐，岁岁平安&nbsp;🎄</span>
-</div><div align="left">
- <span style="font-size:16">提示：鼠标左键拖动可旋转视角，滚动鼠标滚轮可缩放</span>
-</div><div align="left">
- <span style="font-size:16">&lt;!--&nbsp;引入&nbsp;Three.js&nbsp;及其控制器&nbsp;--&gt;</span>
-</div><div align="left">
- <span style="font-size:16">&lt;script&nbsp;src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"&gt;&lt;/script&gt;</span>
-</div><div align="left">
- <span style="font-size:16">&lt;script&nbsp;src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"&gt;&lt;/script&gt;</span>
-</div><br><div align="left">
- <span style="font-size:16">&lt;script&gt;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;scene,&nbsp;camera,&nbsp;renderer,&nbsp;controls;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;let&nbsp;treeParticles,&nbsp;snowParticles;</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;init();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;animate();</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;init()&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;1.&nbsp;创建场景</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene&nbsp;=&nbsp;new&nbsp;THREE.Scene();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.fog&nbsp;=&nbsp;new&nbsp;THREE.FogExp2(0x000511,&nbsp;0.015);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;2.&nbsp;创建相机</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;camera&nbsp;=&nbsp;new&nbsp;THREE.PerspectiveCamera(60,&nbsp;window.innerWidth&nbsp;/&nbsp;window.innerHeight,&nbsp;0.1,&nbsp;1000);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;camera.position.set(0,&nbsp;5,&nbsp;30);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;3.&nbsp;创建渲染器</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renderer&nbsp;=&nbsp;new&nbsp;THREE.WebGLRenderer({&nbsp;antialias:&nbsp;true,&nbsp;alpha:&nbsp;true&nbsp;});</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renderer.setSize(window.innerWidth,&nbsp;window.innerHeight);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renderer.setPixelRatio(window.devicePixelRatio);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.body.appendChild(renderer.domElement);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;4.&nbsp;控制器（支持鼠标旋转、缩放）</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls&nbsp;=&nbsp;new&nbsp;THREE.OrbitControls(camera,&nbsp;renderer.domElement);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls.enableDamping&nbsp;=&nbsp;true;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls.dampingFactor&nbsp;=&nbsp;0.05;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls.autoRotate&nbsp;=&nbsp;true;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls.autoRotateSpeed&nbsp;=&nbsp;1.0;</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;5.&nbsp;环境光与点光源</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;ambientLight&nbsp;=&nbsp;new&nbsp;THREE.AmbientLight(0xffffff,&nbsp;0.8);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.add(ambientLight);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;pointLight&nbsp;=&nbsp;new&nbsp;THREE.PointLight(0xffaa00,&nbsp;2,&nbsp;50);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;pointLight.position.set(0,&nbsp;10,&nbsp;0);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.add(pointLight);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;6.&nbsp;构建圣诞树粒子与顶部星星</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;createTree();</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;7.&nbsp;构建背景雪花</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;createSnow();</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;8.&nbsp;窗口自适应</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;window.addEventListener('resize',&nbsp;onWindowResize);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;createTree()&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;particleCount&nbsp;=&nbsp;3500;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;geometry&nbsp;=&nbsp;new&nbsp;THREE.BufferGeometry();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;positions&nbsp;=&nbsp;[];</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;colors&nbsp;=&nbsp;[];</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;极光与节日配色方案</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;colorPalette&nbsp;=&nbsp;[</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;THREE.Color(0xffffff),&nbsp;//&nbsp;纯白</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;THREE.Color(0xffd700),&nbsp;//&nbsp;金色</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;THREE.Color(0x00ffcc),&nbsp;//&nbsp;极光青</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;THREE.Color(0xff3366),&nbsp;//&nbsp;亮粉</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;new&nbsp;THREE.Color(0x33ff66)&nbsp;&nbsp;//&nbsp;圣诞绿</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;];</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(let&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;particleCount;&nbsp;i++)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;h&nbsp;=&nbsp;Math.random()&nbsp;*&nbsp;18;&nbsp;//&nbsp;高度范围&nbsp;0&nbsp;到&nbsp;18</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;y&nbsp;=&nbsp;h&nbsp;-&nbsp;9;&nbsp;//&nbsp;中心对齐到&nbsp;-9&nbsp;到&nbsp;9</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;radiusMax&nbsp;=&nbsp;(18&nbsp;-&nbsp;h)&nbsp;*&nbsp;0.55;&nbsp;//&nbsp;锥形：底部宽，顶部窄</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;theta&nbsp;=&nbsp;Math.random()&nbsp;*&nbsp;Math.PI&nbsp;*&nbsp;2;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;r&nbsp;=&nbsp;Math.sqrt(Math.random())&nbsp;*&nbsp;radiusMax;</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;x&nbsp;=&nbsp;r&nbsp;*&nbsp;Math.cos(theta);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;z&nbsp;=&nbsp;r&nbsp;*&nbsp;Math.sin(theta);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;positions.push(x,&nbsp;y,&nbsp;z);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;color&nbsp;=&nbsp;colorPalette[Math.floor(Math.random()&nbsp;*&nbsp;colorPalette.length)];</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;colors.push(color.r,&nbsp;color.g,&nbsp;color.b);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;geometry.setAttribute('position',&nbsp;new&nbsp;THREE.Float32BufferAttribute(positions,&nbsp;3));</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;geometry.setAttribute('color',&nbsp;new&nbsp;THREE.Float32BufferAttribute(colors,&nbsp;3));</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;material&nbsp;=&nbsp;new&nbsp;THREE.PointsMaterial({</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size:&nbsp;0.38,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;vertexColors:&nbsp;true,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;blending:&nbsp;THREE.AdditiveBlending,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transparent:&nbsp;true,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opacity:&nbsp;0.85,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;depthWrite:&nbsp;false</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;treeParticles&nbsp;=&nbsp;new&nbsp;THREE.Points(geometry,&nbsp;material);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.add(treeParticles);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;树顶金色星星</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;starGeometry&nbsp;=&nbsp;new&nbsp;THREE.SphereGeometry(0.55,&nbsp;16,&nbsp;16);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;starMaterial&nbsp;=&nbsp;new&nbsp;THREE.MeshBasicMaterial({&nbsp;color:&nbsp;0xffd700&nbsp;});</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;star&nbsp;=&nbsp;new&nbsp;THREE.Mesh(starGeometry,&nbsp;starMaterial);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;star.position.set(0,&nbsp;9.8,&nbsp;0);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.add(star);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;createSnow()&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;snowCount&nbsp;=&nbsp;1200;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;geometry&nbsp;=&nbsp;new&nbsp;THREE.BufferGeometry();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;positions&nbsp;=&nbsp;[];</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(let&nbsp;i&nbsp;=&nbsp;0;&nbsp;i&nbsp;&lt;&nbsp;snowCount;&nbsp;i++)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;positions.push(</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Math.random()&nbsp;-&nbsp;0.5)&nbsp;*&nbsp;60,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Math.random()&nbsp;-&nbsp;0.5)&nbsp;*&nbsp;60,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Math.random()&nbsp;-&nbsp;0.5)&nbsp;*&nbsp;60</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;geometry.setAttribute('position',&nbsp;new&nbsp;THREE.Float32BufferAttribute(positions,&nbsp;3));</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;material&nbsp;=&nbsp;new&nbsp;THREE.PointsMaterial({</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;size:&nbsp;0.18,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color:&nbsp;0xffffff,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transparent:&nbsp;true,</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;opacity:&nbsp;0.6</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;});</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;snowParticles&nbsp;=&nbsp;new&nbsp;THREE.Points(geometry,&nbsp;material);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;scene.add(snowParticles);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;animate()&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;requestAnimationFrame(animate);</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;让圣诞树缓缓自转</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(treeParticles)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;treeParticles.rotation.y&nbsp;+=&nbsp;0.003;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//&nbsp;雪花下落动画</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(snowParticles)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const&nbsp;positions&nbsp;=&nbsp;snowParticles.geometry.attributes.position.array;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;(let&nbsp;i&nbsp;=&nbsp;1;&nbsp;i&nbsp;&lt;&nbsp;positions.length;&nbsp;i&nbsp;+=&nbsp;3)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;positions[i]&nbsp;-=&nbsp;0.04;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if&nbsp;(positions[i]&nbsp;&lt;&nbsp;-30)&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;positions[i]&nbsp;=&nbsp;30;&nbsp;//&nbsp;循环飘落</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;snowParticles.geometry.attributes.position.needsUpdate&nbsp;=&nbsp;true;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;controls.update();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renderer.render(scene,&nbsp;camera);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><br><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;function&nbsp;onWindowResize()&nbsp;{</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;camera.aspect&nbsp;=&nbsp;window.innerWidth&nbsp;/&nbsp;window.innerHeight;</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;camera.updateProjectionMatrix();</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;renderer.setSize(window.innerWidth,&nbsp;window.innerHeight);</span>
-</div><div align="left">
- <span style="font-size:16">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
-</div><div align="left">
- <span style="font-size:16">&lt;/script&gt;</span>
-</div><br><p></p></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>🎄 祝奶奶岁岁清朗，岁子皆安 🎄</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #00030d;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #blessing {
+      position: absolute;
+      bottom: 25px;
+      width: 100%;
+      text-align: center;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      pointer-events: none;
+      z-index: 10;
+      text-shadow: 0 0 10px #ff3366, 0 0 20px #ffd700;
+      padding: 0 10px;
+      box-sizing: border-box;
+    }
+    #tip {
+      position: absolute;
+      top: 15px;
+      width: 100%;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="tip">单指旋转视角 · 双指缩放</div>
+  <div id="blessing">🎄 奶奶，祝你岁岁清朗，岁子皆安 🎄</div>
+
+  <!-- 引入 Three.js 核心库及控制器 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+  <script>
+    let scene, camera, renderer, controls;
+    let treeParticles, snowParticles, giftsGroup;
+
+    init();
+    animate();
+
+    function init() {
+      // 1. 场景与相机
+      scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x00030d, 0.012);
+
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 4, 28);
+
+      // 2. 渲染器
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      document.body.appendChild(renderer.domElement);
+
+      // 3. 轨道控制器（支持手机触摸旋转）
+      controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.2;
+      controls.maxPolarAngle = Math.PI / 2 + 0.1; // 限制视角不过分下翻
+
+      // 4. 灯光
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+      scene.add(ambientLight);
+
+      const pointLight = new THREE.PointLight(0xffaa00, 2.5, 40);
+      pointLight.position.set(0, 12, 0);
+      scene.add(pointLight);
+
+      // 5. 构建场景元素
+      createTree();
+      createGifts();
+      createSnow();
+
+      // 6. 窗口自适应监听
+      window.addEventListener('resize', onWindowResize);
+    }
+
+    // 创建 3D 粒子圣诞树与发光彩球
+    function createTree() {
+      const particleCount = 4000;
+      const geometry = new THREE.BufferGeometry();
+      const positions = [];
+      const colors = [];
+
+      const colorPalette = [
+        new THREE.Color(0xffffff), // 白雪/亮光
+        new THREE.Color(0xffd700), // 金色
+        new THREE.Color(0x00ffcc), // 翠绿/青色
+        new THREE.Color(0xff3366), // 节日红
+        new THREE.Color(0x33ff66)  // 亮绿色
+      ];
+
+      for (let i = 0; i < particleCount; i++) {
+        const h = Math.random() * 18; // 树的高度
+        const y = h - 9;
+        const radiusMax = (18 - h) * 0.52;
+        const theta = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random()) * radiusMax;
+
+        const x = r * Math.cos(theta);
+        const z = r * Math.sin(theta);
+
+        positions.push(x, y, z);
+
+        const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+        colors.push(color.r, color.g, color.b);
+      }
+
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 0.35,
+        vertexColors: true,
+        blending: THREE.AdditiveBlending,
+        transparent: true,
+        opacity: 0.85,
+        depthWrite: false
+      });
+
+      treeParticles = new THREE.Points(geometry, material);
+      scene.add(treeParticles);
+
+      // 树顶金色发光星星
+      const starGeometry = new THREE.SphereGeometry(0.6, 16, 16);
+      const starMaterial = new THREE.MeshBasicMaterial({ color: 0xffd700 });
+      const star = new THREE.Mesh(starGeometry, starMaterial);
+      star.position.set(0, 9.5, 0);
+      scene.add(star);
+    }
+
+    // 创建底部礼物盒群组
+    function createGifts() {
+      giftsGroup = new THREE.Group();
+      const giftColors = [0xff3366, 0x00ffcc, 0xffd700, 0x3366ff];
+      
+      for (let i = 0; i < 12; i++) {
+        const size = 0.6 + Math.random() * 0.5;
+        const boxGeo = new THREE.BoxGeometry(size, size, size);
+        const boxMat = new THREE.MeshStandardMaterial({ 
+          color: giftColors[Math.floor(Math.random() * giftColors.length)],
+          roughness: 0.3,
+          metalness: 0.4
+        });
+        const gift = new THREE.Mesh(boxGeo, boxMat);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 1.5 + Math.random() * 2.5;
+        gift.position.set(Math.cos(angle) * dist, -8.5 + size/2, Math.sin(angle) * dist);
+        gift.rotation.y = Math.random() * Math.PI;
+        
+        giftsGroup.add(gift);
+      }
+      scene.add(giftsGroup);
+    }
+
+    // 创建飘雪效果
+    function createSnow() {
+      const snowCount = 1500;
+      const geometry = new THREE.BufferGeometry();
+      const positions = [];
+
+      for (let i = 0; i < snowCount; i++) {
+        positions.push(
+          (Math.random() - 0.5) * 50,
+          (Math.random() - 0.5) * 50,
+          (Math.random() - 0.5) * 50
+        );
+      }
+
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      const material = new THREE.PointsMaterial({
+        size: 0.18,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.7
+      });
+
+      snowParticles = new THREE.Points(geometry, material);
+      scene.add(snowParticles);
+    }
+
+    // 动画循环
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // 圣诞树与礼物缓慢旋转
+      if (treeParticles) treeParticles.rotation.y += 0.003;
+      if (giftsGroup) giftsGroup.rotation.y += 0.003;
+
+      // 雪花下落动画
+      if (snowParticles) {
+        const positions = snowParticles.geometry.attributes.position.array;
+        for (let i = 1; i < positions.length; i += 3) {
+          positions[i] -= 0.05;
+          if (positions[i] < -25) positions[i] = 25;
+        }
+        snowParticles.geometry.attributes.position.needsUpdate = true;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    function onWindowResize() {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+  </script>
+</body>
+</html>
